@@ -41,4 +41,30 @@ sudo netplan apply
 
 7.dowlond 1.server.properties 2.mail.properties
 8.create directory for datalog
-9sudo java -jar server-0.41.16-java8.jar-dataFolder /home/user/directory
+9.sudo java -jar server-0.41.16-java8.jar-dataFolder /home/user/directory
+//////////////////////////////////////////////////////////////////////////////////////////////////
+auto server forever
+10. sudo nano /etc/systemd/system/blynk.service
+
+11.write in nano
+[Unit]
+Description=Blynk
+After=network.target
+
+[Service]
+Type=simple
+User=user
+Group=user
+WorkingDirectory=/home/user
+ExecStart=usr/bin/java -jar /home/user/server-0.41.16-java8.jar -dataFolder /home/user/directory
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+
+12.use promit
+sudo systemctl enable blynk.service
+
+13.check runing
+sudo systemctl status blynk.service
