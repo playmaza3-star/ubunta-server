@@ -1,0 +1,42 @@
+1.install ubantu
+2.ipv4 manul
+192.168.1.0/24
+192.168.1.100
+192.168.1.1 getway
+8.8.8.8
+
+3.date
+sudo timedatectl set-timezone Asia/Bangkok
+
+4.check java -version install java in Peterkn2001
+5.download wget 
+6.if error 
+player@blynk:/etc/netplan$
+player@blynk:/etc/netplan$   wget "https://github.com/Peterkn2001/blynk-server/releases/download/v0.41.16/server-0.41.16-java8.jar"
+--2026-12-12 13:52:54--  https://github.com/Peterkn2001/blynk-server/releases/download/v0.41.16/server-0.41.16-java8.jar
+Resolving github.com (github.com)... 57.155.223.240
+Connecting to github.com (github.com)|57.155.223.240|:443... failed: No route to host.
+
+ดู routing table เต็มๆ
+ip route
+ดูว่า default route จริงๆ ชี้ไปที่ IP อะไร (อาจไม่ใช่ 192.168.1.1 ก็ได้)
+2. ลอง ping ไปที่ gateway ตรงๆ
+ping -c 3 192.168.1.1
+ถ้า "Destination Host Unreachable" เหมือนเดิม แปลว่าเครื่องคุณคุยกับ gateway ไม่ได้เลยในระดับ ARP/Layer 2
+3. เช็ค ARP table
+ip neigh show
+
+ลบ default route ที่ผิด
+sudo ip route del default via 192.168.1.254
+2. เพิ่ม default route ที่ถูกต้อง
+sudo ip route add default via 192.168.1.1 dev enp86s0
+3. ทดสอบ
+ping -c 3 8.8.8.8
+ถ้าได้ลแล้ว ให้แก้ถาวรที่ netplan config:
+cat /etc/netplan/*.yaml
+น่าจะเจอว่ามีบรรทัด gateway4: 192.168.1.254 หรือ routes: ที่ชี้ไป .254 อยู่ — แก้ให้เป็น 192.168.1.1 แล้วรัน:
+sudo netplan apply
+
+7.dowlond 1.server.properties 2.mail.properties
+8.create directory for datalog
+9sudo java -jar server-0.41.16-java8.jar-dataFolder /home/user/directory
