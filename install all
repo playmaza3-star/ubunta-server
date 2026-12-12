@@ -48,20 +48,22 @@ auto server forever
 
 11.write in nano
 [Unit]
-Description=Blynk
+Description=Blynk Server
 After=network.target
 
 [Service]
 Type=simple
-User=user
-Group=user
-WorkingDirectory=/home/user
-ExecStart=usr/bin/java -jar /home/user/server-0.41.16-java8.jar -dataFolder /home/user/directory
+User=playmi
+Group=playmi
+WorkingDirectory=/home/playmi
+ExecStart=/usr/bin/java -jar /home/playmi/server-0.41.16-java8.jar -dataFolder /home/playmi/data
 Restart=on-failure
 RestartSec=10
 
 [Install]
 WantedBy=multi-user.target
+
+
 
 12.use promit
 sudo systemctl enable blynk.service
