@@ -7,6 +7,8 @@
 
 3.date
 sudo timedatectl set-timezone Asia/Bangkok
+sudo update
+sudo upgrade
 
 4.check java -version install java in Peterkn2001
 5.download wget 
