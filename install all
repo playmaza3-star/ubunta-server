@@ -39,6 +39,10 @@ cat /etc/netplan/*.yaml
 น่าจะเจอว่ามีบรรทัด gateway4: 192.168.1.254 หรือ routes: ที่ชี้ไป .254 อยู่ — แก้ให้เป็น 192.168.1.1 แล้วรัน:
 sudo netplan apply
 
+sudo ip route add default via 192.168.1.1 dev enp86s0
+ping -c 3 1.1.1.1
+
+
 7.dowlond 1.server.properties 2.mail.properties
 8.create directory for datalog
 9.sudo java -jar server-0.41.16-java8.jar-dataFolder /home/user/directory
