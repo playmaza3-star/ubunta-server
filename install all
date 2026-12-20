@@ -80,7 +80,7 @@ sudo chown -R play:play /home/play
 sudo systemctl daemon-reload
 
 sudo systemctl stop blynk.service
-sudo kill -9 24429
+sudo kill 
 ss -tulpn | grep -E "8080|9443|8440"
 
 sudo systemctl enable blynk.service
