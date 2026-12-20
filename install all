@@ -69,10 +69,7 @@ WantedBy=multi-user.target
 
 
 
-12.use promit
-sudo systemctl enable blynk.service
-
-13.check runing
+12.check runing
 sudo systemctl status blynk.service
 ////////////////////
 if error 
